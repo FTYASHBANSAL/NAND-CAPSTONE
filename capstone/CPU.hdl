@@ -23,7 +23,6 @@ CHIP CPU {
 
     And(a=instruction[15], b=instruction[3], out=writeM);
     Or16(a=aluOut, b=false, out=outM);
-    Or15(a=aReg[0..14], b=false, out=addressM);
 
     // Hack jump condition: (j1 & negative) | (j2 & zero) |
     // (j3 & positive). This covers all seven jump mnemonics.
@@ -37,6 +36,5 @@ CHIP CPU {
     Or(a=jumpNZ, b=jumpPositive, out=jumpCondition);
     And(a=instruction[15], b=jumpCondition, out=loadPC);
 
-    PC(in=aReg, load=loadPC, inc=true, reset=reset, out=pcFull);
-    Or15(a=pcFull[0..14], b=false, out=pc);
+    PC(in=aReg, load=loadPC, inc=true, reset=reset, out=pc);
 }
