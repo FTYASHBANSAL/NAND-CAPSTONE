@@ -8,7 +8,7 @@ import argparse
 import tempfile
 from pathlib import Path
 
-from capstone.assembler import assemble, AssemblyError
+from assembler import assemble, AssemblyError
 
 PROGRAMS = ("Add", "Max", "Rect", "Pong")
 
