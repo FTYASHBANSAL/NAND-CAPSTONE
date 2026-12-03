@@ -1,104 +1,68 @@
-# K-30 | Make the Computer Draw a Box
+# Nand2Tetris Capstone — Make the Computer Draw a Box
 
-An individual Nand2Tetris capstone that explores keyboard input, screen memory and Hack Assembly on the Hack computer.
+**Student:** Yash Bansal · **Roll No.:** 2501730230 · **Section:** D  
+**Programme:** B.Tech CSE (AI & ML) · **Subject:** Nand2Tetris  
+**Personal number:** **K = 30**
 
-The program is designed to display a black rectangle while a key is pressed and clear that rectangle when the key is released. The box geometry is personalised using **K = 30**, and the repository includes a small two-pass Hack assembler with K-aware predefined symbols.
+This repository contains the individual capstone implementation organised in the required `capstone/` folder. The assignment has three parts: build the Hack computer, write a Python Hack assembler, and create a keyboard-controlled box program.
 
-## Student details
+## Exact box for K = 30
 
-| Field | Details |
-|---|---|
-| Name | **Yash Bansal** |
-| Roll number | **2501730230** |
-| Section | **D** |
-| Programme | **B.Tech – CSE (AI & ML)** |
-| Subject | **Nand2Tetris** |
-| Project | **Make the Computer Draw a Box** |
-| Personal number | **K = 30** |
+- Top row: **30**
+- Height: **20 rows**
+- Width: **16 × ((30 mod 4) + 1) = 48 pixels**
+- Horizontal position: **left edge (x = 0)**
+- First screen word: **SCREEN + 32 × 30 = 17344**
+- Width in memory: **3 words per row**
+- Total target words: **60**
 
-## Assignment objective
+The program draws the black rectangle while a key is held and clears the same rectangle when the key is released.
 
-The visible course brief asks for an individual Hack computer project, completed in three small parts, that displays a black box while a key is pressed. It also specifies that the box position and one assembler feature depend on the last two digits of the student's roll number.
+## K-dependent assembler feature
 
-For roll number **2501730230**, the personal number is:
+`K mod 3 = 30 mod 3 = 0`. Therefore the assembler writes every user-defined label and variable, with its resolved address, to `capstone/symbols.txt`.
 
-```text
-K = 30
-```
-
-## Implementation
-
-The Hack Assembly program polls the memory-mapped keyboard register (`KBD`). If a key is pressed, it writes all-one words to the selected screen-memory region, making the rectangle black. When no key is pressed, it writes zeroes to the same region.
-
-For this implementation, K determines the box's vertical position, horizontal word-column and height:
-
-- Screen row: `K = 30`
-- Screen word-column: `K mod 16 = 14`
-- Pixel position: `(224, 30)`
-- Size: `64 × 30` pixels
-
-The assembler extension defines `K` and the derived `BOX_START` symbol. The assembly source uses these symbols instead of hard-coding the student's screen address.
-
-## Repository contents
+## Repository layout
 
 ```text
 NAND-CAPSTONE/
-├── README.md
-├── docs/
-│   ├── assignment-brief.md
-│   ├── implementation-plan.md
-│   ├── design.md
-│   └── test-plan.md
-├── src/
-│   └── asm/
-│       └── box.asm
-└── tools/
-    └── k30_assembler.py
+├── capstone/
+│   ├── CPU.hdl
+│   ├── Memory.hdl
+│   ├── Computer.hdl
+│   ├── assembler.py
+│   ├── Box.asm
+│   ├── Box.hack
+│   ├── symbols.txt
+│   ├── docs/
+│   ├── tests/
+│   └── evidence/
+└── README.md
 ```
 
-## Requirements
-
-- Python 3.8 or later (for the included assembler script).
-- Nand2Tetris Hack Computer Simulator / CPU Emulator for running and observing the program.
-
-## Assemble
+## Assemble Box.asm using the student's assembler
 
 Run from the repository root:
 
 ```bash
-python tools/k30_assembler.py src/asm/box.asm --k 30
+python capstone/assembler.py capstone/Box.asm -o capstone/Box.hack --k 30 --symbols capstone/symbols.txt
 ```
 
-This creates `src/asm/box.hack`, a 16-bit machine-code file containing the assembled program.
+The assembler strips comments and blank lines, records labels in pass one, and translates A/C instructions and allocates variables in pass two. Variables start at RAM address 16. For K = 30 it creates `symbols.txt`.
 
-To try another K value for checking the assembler's personalisation:
+Run the included unit tests:
 
 ```bash
-python tools/k30_assembler.py src/asm/box.asm --k 31
+python -m unittest discover -s capstone/tests -v
 ```
 
-The submitted student configuration remains **K = 30**.
+## Required validation before submission
 
-## Testing
+1. Run the five official HDL tests: CPU.tst, Memory.tst, ComputerAdd.tst, ComputerMax.tst and ComputerRect.tst.
+2. Compare this assembler's output for Add.asm, Max.asm, Rect.asm and Pong.asm with the official assembler output.
+3. Run Box.asm in the Nand2Tetris CPU Emulator and capture the box while a key is pressed and after it is released.
+4. Add genuine screenshots to `capstone/evidence/` and complete the 3–4 page report.
 
-Follow the steps in [docs/test-plan.md](docs/test-plan.md). The key checks are:
+**Important:** The HDL and assembler source files are included, but the official simulator tests, official-assembler comparisons and visual screenshots must still be run/captured in the course environment. The report should only mark those checks complete after you have done them.
 
-1. With no key pressed, the box region is clear.
-2. While a key is pressed, a black rectangle appears.
-3. When the key is released, the same rectangle is cleared.
-4. The assembler resolves K and BOX_START from the selected K value.
-
-## Project notes
-
-- [Visible assignment brief](docs/assignment-brief.md)
-- [Design and memory-map explanation](docs/design.md)
-- [Implementation checklist](docs/implementation-plan.md)
-- [Testing procedure](docs/test-plan.md)
-
-## Academic integrity and evidence
-
-This repository is intended to document my individual capstone implementation. Simulator screenshots and final test observations should be captured from an actual run and added before submission. The detailed sub-part instructions were not visible in the initial course-page photograph, so the final implementation should be checked against the expanded Instructions section supplied by the instructor.
-
----
-**Yash Bansal** · 2501730230 · Section D  
-B.Tech – Computer Science and Engineering (AI & ML) · Nand2Tetris
+See [capstone/docs/official-brief.md](capstone/docs/official-brief.md), [design notes](capstone/docs/design.md) and [verification plan](capstone/docs/test-plan.md).
