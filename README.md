@@ -69,7 +69,7 @@ Run from the repository root:
 python tools/k30_assembler.py src/asm/box.asm --k 30
 ```
 
-This creates `src/asm/box.hack`.
+This creates `src/asm/box.hack`, a 16-bit machine-code file containing the assembled program.
 
 To try another K value for checking the assembler's personalisation:
 
