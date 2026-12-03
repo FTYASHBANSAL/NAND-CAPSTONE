@@ -1,0 +1,16 @@
+// Hack Memory map: RAM16K, Screen and Keyboard.
+CHIP Memory {
+    IN in[16], load, address[15];
+    OUT out[16];
+
+    PARTS:
+    DMux(in=load, sel=address[14], a=loadRAM, b=loadHigh);
+    DMux(in=loadHigh, sel=address[13], a=loadScreen, b=loadKeyboard);
+
+    RAM16K(in=in, load=loadRAM, address=address[0..13], out=ramOut);
+    Screen(in=in, load=loadScreen, address=address[0..12], out=screenOut);
+    Keyboard(out=keyboardOut);
+
+    Mux16(a=screenOut, b=keyboardOut, sel=address[13], out=highOut);
+    Mux16(a=ramOut, b=highOut, sel=address[14], out=out);
+}
