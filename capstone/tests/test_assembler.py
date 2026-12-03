@@ -36,6 +36,18 @@ class CapstoneAssemblerTests(unittest.TestCase):
             _, symbols = assemble("(LOOP)\n@0\n(LOOP)\n@LOOP\n", 32, Path(folder)/"symbols.txt")
             self.assertEqual(symbols["LOOP"], 0)
 
+
+    def test_box_hack_matches_this_assembler(self):
+        root = Path(__file__).parents[1]
+        with tempfile.TemporaryDirectory() as folder:
+            generated, _ = assemble(
+                (root / "Box.asm").read_text(encoding="utf-8"),
+                30,
+                Path(folder) / "symbols.txt",
+            )
+        committed = (root / "Box.hack").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(generated, committed)
+
     def test_all_machine_words_are_16_bits(self):
         code, _ = assemble("@2\nD=A\n@3\nD=D+A\n", 30)
         self.assertTrue(all(len(word) == 16 for word in code))
