@@ -35,7 +35,7 @@ Expected result: an assembly-success message and a generated `src/asm/box.hack` 
 ## Additional assembler checks
 
 - Assemble with default K and confirm K resolves to 30.
-- Assemble with `--k 31` and confirm BOX_START changes to 17407.
+- Assemble with `--k 31` and confirm BOX_START changes to 17391.
 - Confirm an unknown computation mnemonic produces a clear error.
 - Confirm labels resolve to ROM addresses and variables are allocated from RAM[16].
 
