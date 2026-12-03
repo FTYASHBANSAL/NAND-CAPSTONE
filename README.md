@@ -59,7 +59,7 @@ python -m unittest discover -s capstone/tests -v
 ## Required validation before submission
 
 1. Run the five official HDL tests: CPU.tst, Memory.tst, ComputerAdd.tst, ComputerMax.tst and ComputerRect.tst.
-2. Compare this assembler's output for Add.asm, Max.asm, Rect.asm and Pong.asm with the official assembler output.
+2. Compare this assembler's output for Add.asm, Max.asm, Rect.asm and Pong.asm with the official assembler output using `capstone/compare_official.py`.
 3. Run Box.asm in the Nand2Tetris CPU Emulator and capture the box while a key is pressed and after it is released.
 4. Add genuine screenshots to `capstone/evidence/` and complete the 3–4 page report.
 
