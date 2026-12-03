@@ -9,7 +9,7 @@ CHIP CPU {
     Mux16(a=instruction, b=aluOut, sel=instruction[15], out=aInput);
     And(a=instruction[15], b=instruction[5], out=loadAFromC);
     Or(a=isAInstruction, b=loadAFromC, out=loadA);
-    Register(in=aInput, load=loadA, out=aReg);
+    Register(in=aInput, load=loadA, out=aReg, out[0..14]=addressM);
 
     And(a=instruction[15], b=instruction[4], out=loadD);
     Register(in=aluOut, load=loadD, out=dReg);
