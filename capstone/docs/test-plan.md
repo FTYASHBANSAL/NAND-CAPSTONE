@@ -16,7 +16,7 @@ Run:
 python capstone/assembler.py capstone/Box.asm -o capstone/Box.hack --k 30 --symbols capstone/symbols.txt
 python -m unittest discover -s capstone/tests -v
 ```
-For the required comparison, assemble the official course copies of Add.asm, Max.asm, Rect.asm and Pong.asm using this assembler and the official assembler, then compare the resulting .hack files byte-for-byte. Save the comparison evidence under `capstone/evidence/part-b/`. Do not claim parity until this comparison has been completed.
+For the required comparison, first use the official course assembler to produce reference `.hack` files for Add.asm, Max.asm, Rect.asm and Pong.asm. Place the four `.asm` files in one folder and the official `.hack` files in another, then run:\n\n```bash\npython capstone/compare_official.py --asm-dir path/to/official/asm --hack-dir path/to/official/hack --k 30\n```\n\nThe helper compares every 16-bit instruction word. Save the comparison evidence under `capstone/evidence/part-b/`. Do not claim parity until all four programs report MATCH.
 
 ## Part C: CPU Emulator
 1. Open `capstone/Box.asm` in the Nand2Tetris CPU Emulator.
