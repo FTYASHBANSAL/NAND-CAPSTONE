@@ -40,6 +40,12 @@ class CapstoneAssemblerTests(unittest.TestCase):
         with self.assertRaisesRegex(AssemblyError, "Line 3: invalid instruction"):
             self.assemble_without_repo_side_effect("// first\n@0\nD=Q\n")
 
+    def test_empty_c_instruction_fields_are_rejected(self):
+        for bad_line in ("=D", "D;", "D=;JMP"):
+            with self.subTest(line=bad_line):
+                with self.assertRaises(AssemblyError):
+                    self.assemble_without_repo_side_effect(bad_line + "\\n")
+
     def test_duplicate_label_warning_extension_keeps_first_address(self):
         # K=32 selects the K mod 3 == 2 duplicate-label warning feature.
         _, symbols = self.assemble_without_repo_side_effect(
