@@ -1,0 +1,9 @@
+# User-defined Hack symbols: label/variable address
+# Predefined symbols (R0-R15, SCREEN, KBD, etc.) are not listed.
+CLEAR 37
+CLEAR_ROW 45
+CLEAR_WORD 49
+DRAW 6
+DRAW_ROW 14
+DRAW_WORD 18
+LOOP 0
