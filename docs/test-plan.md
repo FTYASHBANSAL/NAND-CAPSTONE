@@ -32,7 +32,7 @@ Expected result: an assembly-success message and a generated `src/asm/box.hack` 
 | Height | 30 pixels |
 | Screen words per row | 4 |
 
-## Additional assembler checks
+Run the repository's automated checks from the root directory:\n\n```bash\npython -m unittest discover -s tests -v\n```\n\n## Additional assembler checks
 
 - Assemble with default K and confirm K resolves to 30.
 - Assemble with `--k 31` and confirm BOX_START changes to 17391.
