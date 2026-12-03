@@ -60,10 +60,14 @@ def encode_c_instruction(text, line_number):
         raise AssemblyError(f"Line {line_number}: invalid instruction")
     if "=" in text:
         dest, remainder = text.split("=", 1)
+        if not dest:
+            raise AssemblyError(f"Line {line_number}: invalid instruction")
     else:
         dest, remainder = "", text
     if ";" in remainder:
         comp, jump = remainder.split(";", 1)
+        if not comp or not jump:
+            raise AssemblyError(f"Line {line_number}: invalid instruction")
     else:
         comp, jump = remainder, ""
     if dest not in DEST or comp not in COMP or jump not in JUMP:
