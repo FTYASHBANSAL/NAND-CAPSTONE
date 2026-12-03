@@ -12,8 +12,8 @@ Expected result: an assembly-success message and a generated `src/asm/box.hack` 
 
 ## Hack Computer Simulator checks
 
-1. Open the Nand2Tetris **Hardware Simulator** / Hack computer simulator used in the course.
-2. Load the assembled machine-code program (or load `box.asm` if using the course CPU Emulator's built-in assembler).
+1. Open the Nand2Tetris **CPU Emulator** used in the course.
+2. Load `src/asm/box.asm` in the CPU Emulator; it will assemble the source for execution. The generated `box.hack` file is included for compatible tools.
 3. Run the program.
 4. With no key pressed, confirm the target rectangle is clear.
 5. Press and hold a keyboard key; confirm a black rectangle appears.
