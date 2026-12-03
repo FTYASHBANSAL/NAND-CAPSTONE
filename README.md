@@ -1,83 +1,104 @@
 # K-30 | Make the Computer Draw a Box
 
-An individual Nand2Tetris capstone exploring how keyboard input, screen memory and Hack Assembly work together on the Hack computer.
+An individual Nand2Tetris capstone that explores keyboard input, screen memory and Hack Assembly on the Hack computer.
 
-> **The idea:** while a key is being pressed, the Hack computer should display a black box on its screen. The project is built in small stages so that the behaviour can be understood and tested rather than treated as a finished black-box program.
+The program is designed to display a black rectangle while a key is pressed and clear that rectangle when the key is released. The box geometry is personalised using **K = 30**, and the repository includes a small two-pass Hack assembler with K-aware predefined symbols.
 
-## Student
+## Student details
 
-| Detail | Information |
+| Field | Details |
 |---|---|
 | Name | **Yash Bansal** |
 | Roll number | **2501730230** |
 | Section | **D** |
-| Programme | **B.Tech – Computer Science and Engineering (AI & ML)** |
+| Programme | **B.Tech – CSE (AI & ML)** |
 | Subject | **Nand2Tetris** |
 | Project | **Make the Computer Draw a Box** |
 | Personal number | **K = 30** |
 
-## Assignment brief
+## Assignment objective
 
-This is an individual capstone for the Hack computer. The visible assignment brief specifies three small parts and asks for a black box to appear while a key is pressed.
+The visible course brief asks for an individual Hack computer project, completed in three small parts, that displays a black box while a key is pressed. It also specifies that the box position and one assembler feature depend on the last two digits of the student's roll number.
 
-The brief also makes each student's implementation slightly different:
+For roll number **2501730230**, the personal number is:
 
-- **K** is the last two digits of the roll number.
-- The box position must depend on K.
-- One assembler feature must also depend on K.
-- K must be stated on the first page of the report.
+```text
+K = 30
+```
 
-For roll number **2501730230**, the personal number is **K = 30**.
+## Implementation
 
-## What this project is about
+The Hack Assembly program polls the memory-mapped keyboard register (`KBD`). If a key is pressed, it writes all-one words to the selected screen-memory region, making the rectangle black. When no key is pressed, it writes zeroes to the same region.
 
-The Hack platform gives a useful way to see the relationship between a program and the hardware model it controls. This project uses that idea in a small visual task: read the keyboard state, decide what should be shown, and update the screen memory accordingly.
+For this implementation, K determines the box's vertical position, horizontal word-column and height:
 
-The work is being organised around three concerns:
+- Screen row: `K = 30`
+- Screen word-column: `K mod 16 = 14`
+- Pixel position: `(224, 30)`
+- Size: `64 × 30` pixels
 
-1. **Input** – detect whether a key is currently pressed.
-2. **Screen output** – draw the required black box and handle the no-key state.
-3. **Personalisation** – use K = 30 for the required position and assembler-dependent behaviour.
+The assembler extension defines `K` and the derived `BOX_START` symbol. The assembly source uses these symbols instead of hard-coding the student's screen address.
 
-The exact sub-part requirements and the K-specific assembler rule will be followed from the full Instructions section provided with the course assignment. They will not be guessed.
-
-## Repository layout
+## Repository contents
 
 ```text
 NAND-CAPSTONE/
 ├── README.md
 ├── docs/
 │   ├── assignment-brief.md
-│   └── implementation-plan.md
+│   ├── implementation-plan.md
+│   ├── design.md
+│   └── test-plan.md
 ├── src/
-│   ├── asm/
-│   └── tools/
-├── tests/
-└── report/
+│   └── asm/
+│       └── box.asm
+└── tools/
+    └── k30_assembler.py
 ```
 
-The folders are reserved for the Hack Assembly source, any required assembler/tooling work, test evidence and the final report. Files will be added as each part is implemented and checked.
+## Requirements
 
-## Tools
+- Python 3.8 or later (for the included assembler script).
+- Nand2Tetris Hack Computer Simulator / CPU Emulator for running and observing the program.
 
-- **Nand2Tetris Hack Computer Simulator** – to run and inspect the program.
-- **Hack Assembly Language** – for low-level control of the Hack computer.
-- **Git and GitHub** – to track the work and submit the repository.
+## Assemble
 
-## Running the project
+Run from the repository root:
 
-The run instructions will be added with the completed source files. The intended workflow is to open the relevant `.asm` file in the Hack simulator, assemble it, run the program, and verify the key-pressed and key-released states.
+```bash
+python tools/k30_assembler.py src/asm/box.asm --k 30
+```
 
-## Verification checklist
+This creates `src/asm/box.hack`.
 
-- [ ] The program assembles without errors.
-- [ ] A black box appears while a key is pressed.
-- [ ] The screen returns to the required state after the key is released.
-- [ ] The box position uses **K = 30**.
-- [ ] The required assembler feature uses **K = 30**.
-- [ ] Each of the three assignment parts has been tested.
-- [ ] The PDF report includes K = 30 on its first page and documents the implementation and results.
+To try another K value for checking the assembler's personalisation:
 
-## Academic note
+```bash
+python tools/k30_assembler.py src/asm/box.asm --k 31
+```
 
-This repository is the record of my individual capstone work. The code, explanations and test results will be kept together so that the implementation can be followed and demonstrated during evaluation.
+The submitted student configuration remains **K = 30**.
+
+## Testing
+
+Follow the steps in [docs/test-plan.md](docs/test-plan.md). The key checks are:
+
+1. With no key pressed, the box region is clear.
+2. While a key is pressed, a black rectangle appears.
+3. When the key is released, the same rectangle is cleared.
+4. The assembler resolves K and BOX_START from the selected K value.
+
+## Project notes
+
+- [Visible assignment brief](docs/assignment-brief.md)
+- [Design and memory-map explanation](docs/design.md)
+- [Implementation checklist](docs/implementation-plan.md)
+- [Testing procedure](docs/test-plan.md)
+
+## Academic integrity and evidence
+
+This repository is intended to document my individual capstone implementation. Simulator screenshots and final test observations should be captured from an actual run and added before submission. The detailed sub-part instructions were not visible in the initial course-page photograph, so the final implementation should be checked against the expanded Instructions section supplied by the instructor.
+
+---
+**Yash Bansal** · 2501730230 · Section D  
+B.Tech – Computer Science and Engineering (AI & ML) · Nand2Tetris
