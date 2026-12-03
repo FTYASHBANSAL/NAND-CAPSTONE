@@ -18,7 +18,7 @@
 - [ ] Compare Add.asm, Max.asm, Rect.asm and Pong.asm output byte-for-byte with the official assembler.
 
 ## Part C — box
-- [x] K = 30: row 30, 20 rows, 48 pixels wide, left edge.
+- [x] K = 30: row 30, 20 rows, 48 pixels wide, left edge.\n- [x] Included assembler unit tests and Box.hack regeneration pass in GitHub Actions.
 - [x] Box.asm and own-assembler Box.hack included.
 - [ ] Run in CPU Emulator and capture pressed/released screenshots.
 
